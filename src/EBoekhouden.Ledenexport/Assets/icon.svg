@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- E-Boekhouden Ledenexport: a member list with an export arrow. -->
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1F6FB2"/>
+  <!-- Sheet -->
+  <rect x="52" y="40" width="128" height="168" rx="12" fill="#FFFFFF"/>
+  <!-- Rows: a person dot and a line each -->
+  <g fill="#1F6FB2">
+    <circle cx="76" cy="76" r="9"/>
+    <rect x="94" y="70" width="66" height="12" rx="6"/>
+    <circle cx="76" cy="112" r="9"/>
+    <rect x="94" y="106" width="66" height="12" rx="6"/>
+    <circle cx="76" cy="148" r="9"/>
+    <rect x="94" y="142" width="50" height="12" rx="6"/>
+  </g>
+  <!-- Export arrow -->
+  <circle cx="184" cy="184" r="44" fill="#F2A33A" stroke="#1F6FB2" stroke-width="8"/>
+  <path d="M184 160 v40 M166 184 l18 18 l18 -18" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
