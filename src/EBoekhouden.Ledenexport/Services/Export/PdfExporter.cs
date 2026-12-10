@@ -1,3 +1,4 @@
+using QuestPDF.Drawing;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
@@ -9,6 +10,17 @@ namespace EBoekhouden.Ledenexport.Services.Export;
 /// </summary>
 public sealed class PdfExporter : IExporter
 {
+    private const string FontFamily = "Lato";
+
+    // The fonts are embedded in the program (see the project file), so the PDF looks the same on
+    // every machine and a single-file release needs no font files next to it.
+    static PdfExporter()
+    {
+        var assembly = typeof(PdfExporter).Assembly;
+        FontManager.RegisterFontFromEmbeddedResource(assembly, "Fonts.Lato-Regular.ttf");
+        FontManager.RegisterFontFromEmbeddedResource(assembly, "Fonts.Lato-Bold.ttf");
+    }
+
     public string FileExtension => ".pdf";
 
     public void Export(string filePath, string title, IReadOnlyList<string> headers, IReadOnlyList<string[]> rows)
@@ -19,7 +31,7 @@ public sealed class PdfExporter : IExporter
             {
                 page.Size(PageSizes.A4.Landscape());
                 page.Margin(24);
-                page.DefaultTextStyle(x => x.FontSize(8));
+                page.DefaultTextStyle(x => x.FontFamily(FontFamily).FontSize(8));
 
                 page.Header().Column(column =>
                 {
